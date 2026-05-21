@@ -259,7 +259,7 @@ price_discovery <- function(data,
       abs(x) / rowSums(abs(PhiInf))[1]
     }), .SDcols = price_columns][, type := "CS"]
 
-    ILS <- rbind(IS, CS)
+    ILS <- rbind(IS, PT)
     ILS <- rbind (ILS, (ILS[1, 1:num_market] / ILS[2, 1:num_market]), fill =
                     TRUE)
 
@@ -269,6 +269,7 @@ price_discovery <- function(data,
       x^2 / deno
     }), .SDcols = price_columns]
     ILS[3, type := "ILS"]
+    ILS <- rbind(ILS, CS)
 
   } else{
     stop(
