@@ -76,6 +76,17 @@ price_discovery <- function(data,
     data <- data[, lapply(.SD, as.numeric), .SDcols = price_columns]
   }
 
+  ### Estimation approaches
+
+  if(num_market == 2){
+
+    est_method <- '2OLS'
+
+  }else{
+
+    est_method <- 'ML'
+  }
+
 
   ### Vector error correction model
 
@@ -140,7 +151,7 @@ price_discovery <- function(data,
         r = num_market - 1,
         include = "none",
         beta = beta,
-        estim = "2OLS",
+        estim = est_method,
         LRinclude = "none"
       )
 
@@ -151,7 +162,7 @@ price_discovery <- function(data,
         r = num_market - 1,
         include = "none",
         beta = beta,
-        estim = "2OLS",
+        estim = est_method,
         LRinclude = "none"
       )
 
@@ -164,7 +175,7 @@ price_discovery <- function(data,
         r = num_market - 1,
         include = "none",
         beta = NULL,
-        estim = "2OLS",
+        estim = est_method,
         LRinclude = "none"
       )
 
@@ -175,7 +186,7 @@ price_discovery <- function(data,
         r = num_market - 1,
         include = "none",
         beta = NULL,
-        estim = "2OLS",
+        estim = est_method,
         LRinclude = "const"
       )
 
@@ -188,11 +199,11 @@ price_discovery <- function(data,
 
 
   ######### obtaining the permanent price component
-  #### This could be done iteratively through the cumulative IRF
+  #### This could be done by a loop through the cumulative IRF
   ###  The VMA coefficient corresponds to the IRF
 
   IRF <- irf(vecm,
-             n.ahead = 100000,
+             n.ahead = 10000,
              ortho = FALSE,
              boot = FALSE)  #### The default is cumulative IRF
   ## One does not need to calculate the cumulative IRF manually
@@ -206,6 +217,10 @@ price_discovery <- function(data,
 
   PhiInf <- rbindlist(IRF_list)
   PhiInf <- transpose(PhiInf)
+
+  if (any(!is.finite(as.matrix(PhiInf)))) {
+    stop("VECM is not converged; price discovery cannot be performed.")
+  }
 
   colnames(PhiInf) <- price_columns
   ## all of rows are identical
