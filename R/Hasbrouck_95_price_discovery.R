@@ -51,7 +51,8 @@ price_discovery <- function(data,
                             lag_select_ceritera = "SC",
                             vecm_lag = NULL,
                             coin_const = FALSE,
-                            coin_beta = TRUE) {
+                            coin_beta = TRUE,
+                            est_method = 'ML') {
   type <- NULL
   if (is.null(price_columns)) {
     stop("Price columns are needed. Insert the column names of the price data.")
@@ -78,13 +79,8 @@ price_discovery <- function(data,
 
   ### Estimation approaches
 
-  if(num_market == 2){
-
-    est_method <- '2OLS'
-
-  }else{
-
-    est_method <- 'ML'
+  if(num_market > 2 & est_method=='2OLS'){
+    stop("When the number of market is greater than 2, one can only use ML.")
   }
 
 
