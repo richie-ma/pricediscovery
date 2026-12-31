@@ -285,6 +285,38 @@ price_discovery <- function(data,
     }), .SDcols = price_columns]
     ILS[3, type := "ILS"]
     ILS <- rbind(ILS, CS)
+    #################### NLS and PILS ###############
+
+    psi <- as.matrix(PhiInf)[1, ]
+
+    perm_variance <- as.numeric(
+      t(psi) %*% residual_cov %*% psi
+    )
+
+    ## Lien et al. (2025): New Leadership Share
+
+    d_01p <- as.vector(
+      residual_cov %*% psi / sqrt(perm_variance)
+    )
+
+    NLS <- as.data.table(t(d_01p^2 / sum(d_01p^2)))
+    colnames(NLS) <- price_columns
+    NLS[, type := "NLS"]
+
+    ## Shen.: Price Information Leadership Share
+
+    d_01p_pils <- as.vector(
+      residual_cov %*% psi / perm_variance
+    )
+
+    PILS <- as.data.table(t(d_01p_pils^2 / sum(d_01p_pils^2)))
+    colnames(PILS) <- price_columns
+    PILS[, type := "PILS"]
+
+    ## Combine all price discovery measures
+
+    ILS <- rbind(ILS, NLS, PILS)
+
 
   } else{
     stop(

@@ -24,6 +24,9 @@ knitr::opts_chunk$set(
 
 The `pricediscovery` pacakge is used to conduct price discovery analysis according to the @Hasbrouck1995's "one-security-many-markets" setting. Current version can calculate @Gonzalo1995's component shares (CSs), @Hasbrouck1995's information shares (ISs), and @Putnins2013's information leadership shares.
 
+I updated this package to incorporate some new proposed price discovery shares, including
+New Leadership Share (NLS) proposed by @Lien2025 and Price Information Leadership Share (PILS) proposed by @Shen2025.
+
 This package tries to implement such an empirical setting in an easy way. I would particularly focus on a case where the number of markets N > 2 as prior implementation is restrictive to bi-variable setting.
 
 This package also helps to resample the price series. Raw financial data might be in tick level, or the data frequency between markets is not the same. Hence, a resampling is needed when conducting price discovery analysis.
