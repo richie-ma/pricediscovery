@@ -13,6 +13,11 @@ Current version can calculate Gonzalo and Granger (1995)’s component
 shares (CSs), Hasbrouck (1995)’s information shares (ISs), and Putniņš
 (2013)’s information leadership shares.
 
+I updated this package to incorporate some new proposed price discovery
+shares, including New Leadership Share (NLS) proposed by Lien et al.
+(2025) and Price Information Leadership Share (PILS) proposed by Shen et
+al. (2025).
+
 This package tries to implement such an empirical setting in an easy
 way. I would particularly focus on a case where the number of markets N
 \> 2 as prior implementation is restrictive to bi-variable setting.
@@ -131,12 +136,14 @@ equilibrium, I add a constant term to account for the price level
 differences between them. I use the standard cointgrating beta which is
 set to
 
-$$\begin{bmatrix}
+$$
+\begin{bmatrix}
 1 & -1 & 0 & 0& 0\\
 1 & 0 & -1 & 0& 0\\
 1 & 0 & 0 & -1& 0\\
 1 & 0 & 0 & 0& -1\\
-\end{bmatrix}$$
+\end{bmatrix}
+$$
 
 ``` r
 
@@ -184,10 +191,26 @@ Contributions to Price Discovery.” *Journal of Finance* 50: 1175–99.
 
 </div>
 
+<div id="ref-Lien2025" class="csl-entry">
+
+Lien, Donald, Brian Roseman, and Yanlin Shi. 2025. “A New Leadership
+Share Measure for Price Discovery.” *Journal of Banking & Finance* 180:
+107527.
+
+</div>
+
 <div id="ref-Putnins2013" class="csl-entry">
 
 Putniņš, T. J. 2013. “What Do Price Discovery Metrics Really Measure?”
 *Journal of Empirical Finance* 23: 68–83.
+
+</div>
+
+<div id="ref-Shen2025" class="csl-entry">
+
+Shen, Shulin, Yixuan Zhang, and Eric Zivot. 2025. “Improving Information
+Leadership Share for Measuring Price Discovery.” *Journal of Empirical
+Finance* 83: 101638.
 
 </div>
 
