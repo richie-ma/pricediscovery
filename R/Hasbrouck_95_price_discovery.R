@@ -96,7 +96,11 @@ price_discovery <- function(data,
 
   if (isTRUE(coin_beta)) {
     if (num_market == 2) {
+      if(est_method=='ML'){
+        beta = -1
+      }else{
       beta = 1
+      }
     } else{
       beta <- t(cbind(
         matrix(1, nrow = num_market - 1, ncol = 1),
