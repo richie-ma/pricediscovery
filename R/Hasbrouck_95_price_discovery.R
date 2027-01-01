@@ -146,7 +146,7 @@ price_discovery <- function(data,
       }
 
       vecm <- VECM(
-        data,
+        data[, price_columns, with = FALSE],
         lag = ifelse(var.lag > 1, var.lag - 1, 1),
         r = num_market - 1,
         include = "none",
@@ -157,7 +157,7 @@ price_discovery <- function(data,
 
     } else{
       vecm <- VECM(
-        data,
+        data[, price_columns, with = FALSE],
         lag = vecm_lag,
         r = num_market - 1,
         include = "none",
@@ -170,7 +170,7 @@ price_discovery <- function(data,
   } else{
     if (isFALSE(coin_const)) {
       vecm <- VECM(
-        data,
+        data[, price_columns, with = FALSE],
         lag = vecm_lag,
         r = num_market - 1,
         include = "none",
@@ -181,7 +181,7 @@ price_discovery <- function(data,
 
     } else{
       vecm <- VECM(
-        data,
+        data[, price_columns, with = FALSE],
         lag = vecm_lag,
         r = num_market - 1,
         include = "none",
